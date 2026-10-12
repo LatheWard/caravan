@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+
+{% block title %}{{ board.title }}{% endblock title %}
+
+{% block content %}
+  <div class="book-detail">
+    <h2><a href="">{{ board.title }}</a></h2>
+    <p>Price: {{ board.price }}</p>
+    <p>Description: {{ board.description}}</p>
+  </div>
+{% endblock content %}

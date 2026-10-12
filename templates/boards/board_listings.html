@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+
+{% block title %}Boards{% endblock title %}
+
+{% block content %}
+  {% for board in vendible_listings %}
+    <div>
+      <h2><a href="{% url 'board_detail' board.pk %}"">{{ board.title }}</a></h2>
+    </div>
+  {% endfor %}
+{% endblock content %}
