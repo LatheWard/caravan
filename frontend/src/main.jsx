@@ -13,7 +13,7 @@ import Login from './pages/Login'
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <App />, // your layout, renders <Outlet />
+    element: <App />,
     children: [
       { index: true, element: <Home /> },
       { path: 'about', element: <About /> },

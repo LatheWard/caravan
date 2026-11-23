@@ -1,7 +1,7 @@
-asgiref==3.10.0
-Django==4.2.25
-psycopg2-binary==2.9.12
-sqlparse==0.5.3
-python-dotenv==1.2.1
-django-allauth==0.50.0
-django-vite==3.2.0
+asgiref==3.13.0
+Django==5.2.19
+psycopg2-binary==2.9.13
+sqlparse==0.6.1
+python-dotenv==1.2.2
+django-allauth==65.22.1
+djangorestframework==3.18.3

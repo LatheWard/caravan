@@ -2,6 +2,9 @@ version: "3.9"
 services:
   web:
     build: .
+    working_dir: /caravan
+    env_file:
+      - .env
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/caravan:Z
@@ -11,7 +14,7 @@ services:
       - db
 
   db:
-    image: docker.io/library/postgres:13
+    image: docker.io/library/postgres:14
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:

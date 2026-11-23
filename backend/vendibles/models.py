@@ -2,13 +2,14 @@ from django.db import models
 from django.conf import settings
 
 
-class Vendible(models.Model):
-    class VendibleType(models.TextChoices):
-        KEYBOARDS = "KY", "Keyboards"
-        GAMING_EQUIPMENT = "Gaming Equipment"
-        RETRO_TECH = "RT", "Retro Tech"
-        AV_GEAR = "AV", "Audio-Video Gear"
+class VendibleType(models.TextChoices):
+    KEYBOARDS = "KY", "Keyboards"
+    GAMING_EQUIPMENT = "GE", "Gaming Equipment"
+    RETRO_TECH = "RT", "Retro Tech"
+    AV_GEAR = "AV", "Audio-Video Gear"
 
+
+class Vendible(models.Model):
     title = models.CharField(max_length=100)
     description = models.CharField(max_length=300)
     price = models.DecimalField(max_digits=6, decimal_places=2)
