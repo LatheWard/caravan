@@ -41,7 +41,7 @@ const themeOptions = {
     },
   },
   typography: {
-    fontFamily: ['Karla', 'sans-serif'].join(','),
+    fontFamily: ['IBM Plex Mono', 'sans-serif'].join(','),
   },
 
 };
