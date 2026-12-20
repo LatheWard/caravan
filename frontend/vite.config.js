@@ -8,6 +8,11 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8000'
+    }
+  },
   resolve: {
     alias: {
       // only keep this if you actually use an alias like '@/components/...'

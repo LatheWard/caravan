@@ -1,21 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-brand-dark: "#10002b",
-  --color-brand-primary: "#7b2cbf";
-  --color-brand-secondary: "#9d4edd";
-  --color-brand-dark: "#e0aaff";
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-dark: #10002b;
+  --color-brand-primary: #7b2cbf;
+  --color-brand-secondary: #9d4edd;
+  --color-brand-light: #e0aaff;
 }
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #10002b;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -27,19 +23,14 @@ a {
   color: #646cff;
   text-decoration: inherit;
 }
+
 a:hover {
   color: #535bf2;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
 }
 
 button {
@@ -53,12 +44,13 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
+
 button:hover {
   border-color: #646cff;
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 4px auto;
 }
 
 @media (prefers-color-scheme: light) {
@@ -73,4 +65,3 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
-

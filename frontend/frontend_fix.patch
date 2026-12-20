@@ -1,0 +1,102 @@
+diff --git a/backend/config/settings.py b/backend/config/settings.py
+index 0396f3e..4eb21b8 100644
+--- a/backend/config/settings.py
++++ b/backend/config/settings.py
+@@ -41,16 +41,21 @@ INSTALLED_APPS = [
+     "django.contrib.sessions",
+     "django.contrib.messages",
+     "django.contrib.staticfiles",
++    "rest_framework",
+     # Third Party
+     "allauth",
+     "allauth.account",
+-    "django_vite",
+     # Local
+     "useraccounts",
+     "pages",
+-    "boards",
++    "vendibles",
+ ]
+ 
++REST_FRAMEWORK = {
++    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
++    "PAGE_SIZE": 25,
++}
++
+ VITE_DEV_SERVER_URL = "http://localhost:5173"
+ 
+ CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+@@ -64,6 +69,7 @@ MIDDLEWARE = [
+     "django.contrib.auth.middleware.AuthenticationMiddleware",
+     "django.contrib.messages.middleware.MessageMiddleware",
+     "django.middleware.clickjacking.XFrameOptionsMiddleware",
++    "allauth.account.middleware.AccountMiddleware",
+ ]
+ 
+ ROOT_URLCONF = "config.urls"
+diff --git a/frontend/src/components/ListingResult.tsx b/frontend/src/components/ListingResult.tsx
+new file mode 100644
+index 0000000..5270a00
+--- /dev/null
++++ b/frontend/src/components/ListingResult.tsx
+@@ -0,0 +1,6 @@
++
++export default function ListingResult() {
++  return (
++    null
++  )
++}
+diff --git a/frontend/src/main.jsx b/frontend/src/main.jsx
+index ecb396e..734c0af 100644
+--- a/frontend/src/main.jsx
++++ b/frontend/src/main.jsx
+@@ -9,6 +9,10 @@ import Listings from './pages/Listings'
+ import ListingDetail from './pages/ListingDetail'
+ import UserDetail from './pages/UserDetail'
+ import Login from './pages/Login'
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
++
++
++const queryClient = new QueryClient()
+ 
+ const router = createBrowserRouter([
+   {
+@@ -27,6 +31,8 @@ const router = createBrowserRouter([
+ 
+ createRoot(document.getElementById('root')).render(
+   <StrictMode>
+-    <RouterProvider router={router} />
++    <QueryClientProvider client={queryClient}>
++      <RouterProvider router={router} />
++    </QueryClientProvider>
+   </StrictMode>,
+ )
+diff --git a/frontend/src/pages/Home.tsx b/frontend/src/pages/Home.tsx
+index c0fcc16..4c257a8 100644
+--- a/frontend/src/pages/Home.tsx
++++ b/frontend/src/pages/Home.tsx
+@@ -8,7 +8,7 @@ export default function Home() {
+       <div className="flex-col">
+         <Link to={"/login"}>Login</Link>
+         <Link to={"/users/:id"}>User detail</Link>
+-        <Link to={"/listing"}>listings</Link>
++        <Link to={"/listings"}>listings</Link>
+         <Link to={"/listing-detail"}>listing-detail</Link>
+       </div>
+     </div>
+diff --git a/frontend/vite.config.js b/frontend/vite.config.js
+index 13e36d5..25a2a92 100644
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@ -8,6 +8,11 @@ export default defineConfig({
+     react(),
+     tailwindcss(),
+   ],
++  server: {
++    proxy: {
++      '/api': 'http://localhost:8000'
++    }
++  },
+   resolve: {
+     alias: {
+       // only keep this if you actually use an alias like '@/components/...'

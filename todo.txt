@@ -1,0 +1,6 @@
+2026-12-02 What is server.proxy @research
+2026-12-02 What is QueryClient @research
+2026-12-02 What is RouterProvider @research
+2026-12-02 create individual listing component for Listings.tsx
+2026-12-02 Pagination vs no pagination @research
+2026-12-02 Analyze vendibles.ts and usevendibles.ts @research

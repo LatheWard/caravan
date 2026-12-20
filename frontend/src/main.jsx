@@ -9,6 +9,10 @@ import Listings from './pages/Listings'
 import ListingDetail from './pages/ListingDetail'
 import UserDetail from './pages/UserDetail'
 import Login from './pages/Login'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+
+const queryClient = new QueryClient()
 
 const router = createBrowserRouter([
   {
@@ -27,6 +31,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
   </StrictMode>,
 )

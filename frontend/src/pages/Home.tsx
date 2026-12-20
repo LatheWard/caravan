@@ -8,7 +8,7 @@ export default function Home() {
       <div className="flex-col">
         <Link to={"/login"}>Login</Link>
         <Link to={"/users/:id"}>User detail</Link>
-        <Link to={"/listing"}>listings</Link>
+        <Link to={"/listings"}>listings</Link>
         <Link to={"/listing-detail"}>listing-detail</Link>
       </div>
     </div>
